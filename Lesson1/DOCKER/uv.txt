@@ -1,0 +1,11 @@
+UV , go to python version manager.
+
+best practice
+1. uv init 
+    > Create .venv (virtual environment)
+    > Creates project.toml
+
+2. uv add <dependecies>
+    > add modules and packages
+
+3. uv run <script_name>

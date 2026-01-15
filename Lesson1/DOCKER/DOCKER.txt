@@ -1,0 +1,39 @@
+Docker we use for virtualization.
+It basically saves up from the hassel of setting up software and databases and make it a one cmd solution.
+
+
+Container: Isolated Area under which you run you software image.
+Image: what ever program you want to run on your system  , isolated of the
+Host.
+
+** EVERY CONTAINER IS STATELESS BY DEFAULT!!!!!!
+
+COMMANDS: 
+1. docker run <image_name> ex: docker run ubuntu
+> check if the image is available and spins the container.
+> if not present , will download the latest image and run.
+
+
+2. docker run -it <image_name> , 
+> -it stands for interactive terminal
+
+3. docker stats
+> gives the list of the running container
+
+4. docker kill <container_id>
+> kill the conatiner , whose id is provided
+
+
+5. docker ps (process_status)
+> -a : list all docker containers running:stopped:exited
+> -aq : will list all docker containers IDs only!.
+
+6. docker start/stop <container_ids>
+> will start or stop the docker container
+
+7.
+docker run -it --entrypoint=bash -v $(pwd):/app/test python:3.13.11-slim 
+--entrypoint = bash // makes sure we directly don't go to python shell.
+-v flag it the volume(storage flag), here it is binding the contents of the current directory
+with the virtual folder location /app/test in the container image.
+In simple terms it makes sure, contents of the host folder are present in the /app/test
